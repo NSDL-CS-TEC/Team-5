@@ -1,0 +1,14 @@
+{
+  "seed": 0,
+  "dataset": "FashionMNIST",
+  "batch_size": 128,
+  "epochs": 20,
+  "lr": 0.001,
+  "latent_dim": 32,
+  "base_channels": 32,
+  "decoder": "bernoulli",
+  "gaussian_dec_sigma": 0.1,
+  "anneal_epochs": 8,
+  "free_bits_lambda": 0.5,
+  "active_threshold": 0.01
+}
