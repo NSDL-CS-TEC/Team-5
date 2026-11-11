@@ -1,0 +1,21 @@
+{
+ "run_name": "bs128",
+ "tau": 0.2,
+ "batch_size": 128,
+ "dup_frac": 0.0,
+ "mask_false_negatives": false,
+ "seed": 0,
+ "epochs": 25,
+ "steps": 1950,
+ "knn": 0.4731,
+ "linear": 0.5097000002861023,
+ "minutes": 7.3334867040316265,
+ "final_loss": 3.067514489858578,
+ "grad_norm_last": 4.7867741506710715,
+ "eff_negatives_last": 116.25761129917242,
+ "fn_mass_last": 0.0,
+ "alignment": 0.6766594052314758,
+ "uniformity": -3.263427495956421,
+ "effective_rank": 37.1850471496582,
+ "feature_dim": 64
+}

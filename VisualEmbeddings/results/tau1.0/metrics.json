@@ -1,0 +1,21 @@
+{
+ "run_name": "tau1.0",
+ "tau": 1.0,
+ "batch_size": 256,
+ "dup_frac": 0.0,
+ "mask_false_negatives": false,
+ "seed": 0,
+ "epochs": 25,
+ "steps": 975,
+ "knn": 0.4369,
+ "linear": 0.46970000863075256,
+ "minutes": 8.010796729723612,
+ "final_loss": 5.583156817998642,
+ "grad_norm_last": 0.8129805668219982,
+ "eff_negatives_last": 467.4771360739683,
+ "fn_mass_last": 0.0,
+ "alignment": 0.49582284688949585,
+ "uniformity": -2.3261263370513916,
+ "effective_rank": 33.91878128051758,
+ "feature_dim": 64
+}

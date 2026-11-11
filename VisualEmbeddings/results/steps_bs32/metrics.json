@@ -1,0 +1,21 @@
+{
+ "run_name": "steps_bs32",
+ "tau": 0.2,
+ "batch_size": 32,
+ "dup_frac": 0.0,
+ "mask_false_negatives": false,
+ "seed": 0,
+ "epochs": 3,
+ "steps": 936,
+ "knn": 0.4264,
+ "linear": 0.4487000107765198,
+ "minutes": 1.2974883755048117,
+ "final_loss": 2.382304705488376,
+ "grad_norm_last": 7.810201551901788,
+ "eff_negatives_last": 25.316707158700012,
+ "fn_mass_last": 0.0,
+ "alignment": 0.8101401329040527,
+ "uniformity": -3.0110249519348145,
+ "effective_rank": 33.599098205566406,
+ "feature_dim": 64
+}

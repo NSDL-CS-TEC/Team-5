@@ -1,0 +1,21 @@
+{
+ "run_name": "bs32",
+ "tau": 0.2,
+ "batch_size": 32,
+ "dup_frac": 0.0,
+ "mask_false_negatives": false,
+ "seed": 0,
+ "epochs": 25,
+ "steps": 7800,
+ "knn": 0.5008,
+ "linear": 0.529699981212616,
+ "minutes": 8.465341436862946,
+ "final_loss": 1.71875189550412,
+ "grad_norm_last": 5.748997653721868,
+ "eff_negatives_last": 30.0217105730986,
+ "fn_mass_last": 0.0,
+ "alignment": 0.6164726614952087,
+ "uniformity": -3.1927037239074707,
+ "effective_rank": 38.13433074951172,
+ "feature_dim": 64
+}

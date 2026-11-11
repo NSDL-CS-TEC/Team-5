@@ -1,0 +1,51 @@
+[steps_bs512] ep   1 loss 6.451 |g| 4.227 p_pos 0.003 effneg 619 0.5m
+[steps_bs512] ep   2 loss 6.141 |g| 3.222 p_pos 0.004 effneg 572 0.9m
+[steps_bs512] ep   3 loss 5.855 |g| 4.091 p_pos 0.005 effneg 448 1.3m
+[steps_bs512] ep   4 loss 5.639 |g| 3.986 p_pos 0.007 effneg 382 1.8m
+[steps_bs512] ep   5 loss 5.461 |g| 3.902 p_pos 0.008 effneg 373 knn 0.405 2.2m
+[steps_bs512] ep   6 loss 5.349 |g| 4.144 p_pos 0.009 effneg 377 2.8m
+[steps_bs512] ep   7 loss 5.230 |g| 4.190 p_pos 0.010 effneg 384 3.2m
+[steps_bs512] ep   8 loss 5.130 |g| 3.871 p_pos 0.011 effneg 394 3.6m
+[steps_bs512] ep   9 loss 5.045 |g| 3.759 p_pos 0.012 effneg 398 4.1m
+[steps_bs512] ep  10 loss 5.031 |g| 3.635 p_pos 0.012 effneg 406 knn 0.431 4.5m
+[steps_bs512] ep  11 loss 4.976 |g| 3.769 p_pos 0.013 effneg 408 5.0m
+[steps_bs512] ep  12 loss 4.903 |g| 4.581 p_pos 0.013 effneg 413 5.5m
+[steps_bs512] ep  13 loss 4.875 |g| 4.351 p_pos 0.014 effneg 415 5.9m
+[steps_bs512] ep  14 loss 4.850 |g| 3.883 p_pos 0.014 effneg 419 6.4m
+[steps_bs512] ep  15 loss 4.821 |g| 4.022 p_pos 0.014 effneg 422 knn 0.445 6.8m
+[steps_bs512] ep  16 loss 4.780 |g| 4.019 p_pos 0.015 effneg 424 7.3m
+[steps_bs512] ep  17 loss 4.770 |g| 4.145 p_pos 0.015 effneg 427 7.8m
+[steps_bs512] ep  18 loss 4.758 |g| 4.221 p_pos 0.015 effneg 432 8.2m
+[steps_bs512] ep  19 loss 4.742 |g| 4.354 p_pos 0.015 effneg 432 8.7m
+[steps_bs512] ep  20 loss 4.693 |g| 3.787 p_pos 0.016 effneg 434 knn 0.460 9.1m
+[steps_bs512] ep  21 loss 4.688 |g| 3.607 p_pos 0.016 effneg 434 9.7m
+[steps_bs512] ep  22 loss 4.643 |g| 3.685 p_pos 0.016 effneg 439 10.1m
+[steps_bs512] ep  23 loss 4.637 |g| 3.706 p_pos 0.017 effneg 439 10.6m
+[steps_bs512] ep  24 loss 4.639 |g| 3.717 p_pos 0.016 effneg 441 11.0m
+[steps_bs512] ep  25 loss 4.608 |g| 4.013 p_pos 0.017 effneg 442 knn 0.463 11.5m
+[steps_bs512] ep  26 loss 4.607 |g| 4.158 p_pos 0.017 effneg 443 12.0m
+[steps_bs512] ep  27 loss 4.589 |g| 3.390 p_pos 0.017 effneg 444 12.4m
+[steps_bs512] ep  28 loss 4.556 |g| 3.339 p_pos 0.017 effneg 447 12.9m
+[steps_bs512] ep  29 loss 4.557 |g| 4.346 p_pos 0.018 effneg 447 13.3m
+[steps_bs512] ep  30 loss 4.542 |g| 3.747 p_pos 0.018 effneg 447 knn 0.464 13.8m
+[steps_bs512] ep  31 loss 4.582 |g| 3.372 p_pos 0.017 effneg 451 14.3m
+[steps_bs512] ep  32 loss 4.546 |g| 3.606 p_pos 0.018 effneg 450 14.8m
+[steps_bs512] ep  33 loss 4.499 |g| 3.138 p_pos 0.018 effneg 451 15.2m
+[steps_bs512] ep  34 loss 4.534 |g| 3.340 p_pos 0.018 effneg 453 15.7m
+[steps_bs512] ep  35 loss 4.517 |g| 3.325 p_pos 0.018 effneg 452 knn 0.465 16.1m
+[steps_bs512] ep  36 loss 4.497 |g| 3.086 p_pos 0.018 effneg 452 16.7m
+[steps_bs512] ep  37 loss 4.503 |g| 3.182 p_pos 0.018 effneg 454 17.1m
+[steps_bs512] ep  38 loss 4.494 |g| 3.256 p_pos 0.018 effneg 457 17.6m
+[steps_bs512] ep  39 loss 4.500 |g| 3.342 p_pos 0.018 effneg 458 18.0m
+[steps_bs512] ep  40 loss 4.477 |g| 2.902 p_pos 0.019 effneg 455 knn 0.468 18.5m
+[steps_bs512] ep  41 loss 4.503 |g| 3.288 p_pos 0.018 effneg 456 19.0m
+[steps_bs512] ep  42 loss 4.476 |g| 3.237 p_pos 0.019 effneg 457 19.5m
+[steps_bs512] ep  43 loss 4.489 |g| 3.192 p_pos 0.018 effneg 457 19.9m
+[steps_bs512] ep  44 loss 4.468 |g| 2.772 p_pos 0.019 effneg 458 20.4m
+[steps_bs512] ep  45 loss 4.473 |g| 2.788 p_pos 0.019 effneg 458 knn 0.469 20.8m
+[steps_bs512] ep  46 loss 4.494 |g| 3.356 p_pos 0.018 effneg 458 21.3m
+[steps_bs512] ep  47 loss 4.476 |g| 2.763 p_pos 0.019 effneg 459 21.8m
+[steps_bs512] ep  48 loss 4.489 |g| 2.534 p_pos 0.019 effneg 459 22.2m
+[steps_bs512] ep  49 loss 4.469 |g| 2.905 p_pos 0.019 effneg 458 22.7m
+[steps_bs512] ep  50 loss 4.464 |g| 2.676 p_pos 0.019 effneg 459 knn 0.469 23.1m
+{"run_name": "steps_bs512", "tau": 0.2, "batch_size": 512, "dup_frac": 0.0, "mask_false_negatives": false, "seed": 0, "epochs": 50, "steps": 950, "knn": 0.4687, "linear": 0.5038999915122986, "minutes": 23.31013746658961, "final_loss": 4.463723333258378, "grad_norm_last": 2.6760196856320477, "eff_negatives_last": 459.26506122789885, "fn_mass_last": 0.0, "alignment": 0.6840552091598511, "uniformity": -3.2538630962371826, "effective_rank": 37.676639556884766, "feature_dim": 64}

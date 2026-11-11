@@ -1,0 +1,21 @@
+{
+ "run_name": "base_seed2",
+ "tau": 0.2,
+ "batch_size": 256,
+ "dup_frac": 0.0,
+ "mask_false_negatives": false,
+ "seed": 2,
+ "epochs": 25,
+ "steps": 975,
+ "knn": 0.4717,
+ "linear": 0.4964999854564667,
+ "minutes": 8.686677165826161,
+ "final_loss": 3.886764489687406,
+ "grad_norm_last": 4.073618995560759,
+ "eff_negatives_last": 229.48386754745093,
+ "fn_mass_last": 0.0,
+ "alignment": 0.7062045931816101,
+ "uniformity": -3.2193548679351807,
+ "effective_rank": 37.29098129272461,
+ "feature_dim": 64
+}

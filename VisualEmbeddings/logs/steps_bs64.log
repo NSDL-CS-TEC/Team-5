@@ -1,0 +1,7 @@
+[steps_bs64] ep   1 loss 3.933 |g| 7.866 p_pos 0.039 effneg 59 0.3m
+[steps_bs64] ep   2 loss 3.357 |g| 6.417 p_pos 0.068 effneg 46 0.6m
+[steps_bs64] ep   3 loss 3.096 |g| 6.531 p_pos 0.082 effneg 49 1.0m
+[steps_bs64] ep   4 loss 2.959 |g| 6.590 p_pos 0.091 effneg 51 1.3m
+[steps_bs64] ep   5 loss 2.875 |g| 6.453 p_pos 0.097 effneg 52 knn 0.433 1.6m
+[steps_bs64] ep   6 loss 2.829 |g| 6.188 p_pos 0.100 effneg 53 knn 0.432 2.1m
+{"run_name": "steps_bs64", "tau": 0.2, "batch_size": 64, "dup_frac": 0.0, "mask_false_negatives": false, "seed": 0, "epochs": 6, "steps": 936, "knn": 0.4322, "linear": 0.45419999957084656, "minutes": 2.2917807420094807, "final_loss": 2.8291749327610702, "grad_norm_last": 6.188037111325202, "eff_negatives_last": 52.788738299638794, "fn_mass_last": 0.0, "alignment": 0.7505035400390625, "uniformity": -3.082773447036743, "effective_rank": 36.072086334228516, "feature_dim": 64}

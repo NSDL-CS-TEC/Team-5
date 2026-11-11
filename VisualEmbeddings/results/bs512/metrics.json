@@ -1,0 +1,21 @@
+{
+ "run_name": "bs512",
+ "tau": 0.2,
+ "batch_size": 512,
+ "dup_frac": 0.0,
+ "mask_false_negatives": false,
+ "seed": 0,
+ "epochs": 25,
+ "steps": 475,
+ "knn": 0.4499,
+ "linear": 0.4677000045776367,
+ "minutes": 10.856228085358937,
+ "final_loss": 4.7447733879089355,
+ "grad_norm_last": 3.0331538006505774,
+ "eff_negatives_last": 427.78227314196135,
+ "fn_mass_last": 0.0,
+ "alignment": 0.7678002715110779,
+ "uniformity": -3.1732828617095947,
+ "effective_rank": 37.01229476928711,
+ "feature_dim": 64
+}

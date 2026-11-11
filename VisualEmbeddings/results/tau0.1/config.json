@@ -1,0 +1,39 @@
+{
+ "run_name": "tau0.1",
+ "data_dir": "data",
+ "out_dir": "results",
+ "seed": 0,
+ "threads": 2,
+ "train": true,
+ "n_pretrain": 10000,
+ "n_eval_train": 10000,
+ "width": 16,
+ "blocks": [
+  1,
+  1,
+  1
+ ],
+ "proj_dim": 64,
+ "tau": 0.1,
+ "batch_size": 256,
+ "dup_frac": 0.0,
+ "mask_false_negatives": false,
+ "crop_scale": [
+  0.08,
+  1.0
+ ],
+ "jitter": [
+  0.4,
+  0.4,
+  0.4,
+  0.1
+ ],
+ "jitter_p": 0.8,
+ "gray_p": 0.2,
+ "epochs": 25,
+ "lr": 0.001,
+ "weight_decay": 1e-06,
+ "warmup_steps": 100,
+ "knn_k": 20,
+ "knn_every": 5
+}

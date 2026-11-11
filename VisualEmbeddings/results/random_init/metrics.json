@@ -1,0 +1,21 @@
+{
+ "run_name": "random_init",
+ "tau": 0.2,
+ "batch_size": 256,
+ "dup_frac": 0.0,
+ "mask_false_negatives": false,
+ "seed": 0,
+ "epochs": 25,
+ "steps": 0,
+ "knn": 0.3116,
+ "linear": 0.3508000075817108,
+ "minutes": 0.125933833916982,
+ "final_loss": null,
+ "grad_norm_last": null,
+ "eff_negatives_last": null,
+ "fn_mass_last": null,
+ "alignment": 0.011024131439626217,
+ "uniformity": -0.03552541881799698,
+ "effective_rank": 14.698101997375488,
+ "feature_dim": 64
+}

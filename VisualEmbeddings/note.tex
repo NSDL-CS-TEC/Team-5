@@ -1,0 +1,62 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.62in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[framemethod=default]{mdframed}
+\definecolor{teal}{HTML}{00808C}
+\newmdenv[linecolor=teal,linewidth=1pt,backgroundcolor=teal!6,innertopmargin=4pt,innerbottommargin=4pt,
+  innerleftmargin=6pt,innerrightmargin=6pt,skipabove=4pt,skipbelow=2pt]{answerbox}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=12pt}
+\pagestyle{empty}
+
+\begin{document}
+{\large\bfseries Contrastive SSL on CIFAR-10: temperature, batch size and false negatives}\\[1pt]
+{\small Diego Iván Heredia Camacho (A01642382) \;|\; Deep Learning Representations \& Generative Modeling \;|\; November 9, 2026}
+\vspace{-2pt}\par\noindent\rule{\linewidth}{0.4pt}
+
+\textbf{Setup.} SimCLR with a CIFAR ResNet (16/32/64 channels, 64-d features), a 2-layer projection head, NT-Xent, and strong
+augmentations (crop scale 0.08--1, flip, color jitter $p{=}0.8$, grayscale $p{=}0.2$). 10k unlabeled training images, Adam
+($10^{-3}$, cosine), 25 epochs. Evaluation on frozen features: weighted cosine kNN ($k{=}20$) and a linear probe, both fit on
+10k labeled training images and scored on the 10k test set. The base point ($\tau{=}0.2$, $B{=}256$) over 3 seeds gives kNN
+$0.460\pm0.010$ and linear $0.489\pm0.007$; an untrained encoder gives 0.312 / 0.351. \texttt{check\_infonce} passes.
+
+\textbf{Gradient scale and temperature.} For an anchor $i$, $\partial L_i/\partial s_{ij} = \tfrac{1}{\tau}(p_{ij}-\mathbb{1}[j{=}i^+])$
+with $p_{ij}=\mathrm{softmax}_j(s_{ij}/\tau)$. Lowering $\tau$ does two things. It multiplies the whole gradient by $1/\tau$: the
+measured encoder gradient norm went from 0.81 at $\tau{=}1$ to 8.9 at $\tau{=}0.05$. It also concentrates $p$ on the hardest
+negatives: the effective number of negatives, $\exp(H)$ of the softmax over negatives, fell from 467 to 34 out of 510. Adam
+divides out the global scale, so here $\tau$ acts only through that weighting. With SGD the same sweep would also be a
+20$\times$ learning-rate sweep and the two effects would be confounded. Accuracy was flat between $\tau{=}0.05$ and $0.5$
+(kNN 0.454--0.466, within about one seed std); only $\tau{=}1$ was clearly worse (0.437 / 0.470). At $\tau{=}1$ the weights
+are almost uniform, each negative contributes a tiny push, the loss sits 0.65 nats below $\log(2B{-}1)$ and kNN was still
+rising at epoch 25. That pattern points to a slow optimizer signal, not to bad negatives.
+
+\textbf{Batch size: steps versus negatives.} At a fixed 25 epochs, smaller batches won (kNN 0.501 at $B{=}32$ vs 0.450 at
+$B{=}512$), but $B{=}32$ took 7{,}800 steps and $B{=}512$ only 475. At a fixed $\approx$950 steps the order reversed: 0.426 at
+$B{=}32$ and 0.469 at $B{=}512$ (linear 0.449 vs 0.504). So at this scale the number of updates dominates, and more negatives
+help only when compute per step is matched. The InfoNCE bound $\log(2B{-}1)-L$ stayed at 2.2--2.5 nats for every $B$, far
+below its ceiling (4.1 to 6.9 nats). The cap is not the limit. What a larger batch improves is the estimate of the softmax
+denominator: with few negatives it is a noisy, biased estimate of the full-data partition function, and the measured gradient
+norm grew from 2.7 at $B{=}512$ to 7.8 at $B{=}32$ at equal steps.
+
+\textbf{False-negative stress test.} In each batch a fraction of slots was filled with near-duplicates (2-px shift plus pixel
+noise) of other images in the same batch, labeled as different instances, so each duplicate pair is pushed apart. An oracle
+run masks those pairs out of the denominator on the same batches. At $\tau{=}0.2$, even 50\% duplicates left accuracy unchanged
+(kNN 0.454--0.462, all within one std). The network cannot separate the copies: each anchor puts 0.061 of its softmax on
+them, twice the 0.032 on its true positive. Their repulsive weight $p_{\text{fn}}/\tau$ is still small next to the attractive
+weight $(1-p_+)/\tau$. At $\tau{=}0.05$ the same duplicates took 0.21 of the mass (true positive 0.11). The final loss rose from
+2.95 (masked) to 3.44, uniformity got worse ($-2.23$ to $-1.81$), and kNN dropped from 0.464 to 0.454; masking recovered it
+(0.463). The damage shows clearly in the loss and in the geometry, and only at the edge of seed noise in accuracy.
+
+\begin{answerbox}
+\textbf{Reading a failure.} \emph{Optimization-limited}: accuracy follows the number of steps (the epoch/step reversal above),
+loss and kNN are still moving at the end, and changing $\tau$ under SGD changes the effective step size. \emph{Negative-limited}:
+the loss stalls at a floor above the masked run, a few negatives hold more softmax mass than the positive, uniformity degrades,
+and the effect grows as $\tau$ falls. Removing suspected false negatives from the denominator is the direct test.
+\end{answerbox}
+
+{\footnotesize \textbf{Limits.} CPU budget: small encoder, 10k images, 25 epochs, one seed per point (accuracy far below
+full-scale SimCLR). CIFAR-10 was read from a JPEG mirror. \textbf{Refs.} Chen et al., SimCLR, ICML 2020; Wang \& Isola,
+ICML 2020; Wang \& Liu, CVPR 2021; Chuang et al., NeurIPS 2020; Huynh et al., WACV 2022; Poole et al., ICML 2019.\par}
+\end{document}

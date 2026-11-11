@@ -1,0 +1,26 @@
+[tau0.05_dup0.5_masked] ep   1 loss 6.849 |g| 18.398 p_pos 0.017 effneg 84 0.4m
+[tau0.05_dup0.5_masked] ep   2 loss 5.286 |g| 6.914 p_pos 0.013 effneg 184 0.7m
+[tau0.05_dup0.5_masked] ep   3 loss 4.953 |g| 7.177 p_pos 0.020 effneg 150 1.1m
+[tau0.05_dup0.5_masked] ep   4 loss 4.660 |g| 7.508 p_pos 0.030 effneg 118 1.5m
+[tau0.05_dup0.5_masked] ep   5 loss 4.465 |g| 7.948 p_pos 0.040 effneg 98 knn 0.416 1.8m
+[tau0.05_dup0.5_masked] ep   6 loss 4.265 |g| 8.843 p_pos 0.054 effneg 83 2.3m
+[tau0.05_dup0.5_masked] ep   7 loss 4.095 |g| 8.739 p_pos 0.067 effneg 72 2.6m
+[tau0.05_dup0.5_masked] ep   8 loss 3.926 |g| 8.686 p_pos 0.085 effneg 64 3.0m
+[tau0.05_dup0.5_masked] ep   9 loss 3.777 |g| 10.623 p_pos 0.103 effneg 56 3.3m
+[tau0.05_dup0.5_masked] ep  10 loss 3.702 |g| 10.283 p_pos 0.111 effneg 55 knn 0.446 3.6m
+[tau0.05_dup0.5_masked] ep  11 loss 3.624 |g| 9.912 p_pos 0.121 effneg 52 4.1m
+[tau0.05_dup0.5_masked] ep  12 loss 3.448 |g| 10.584 p_pos 0.146 effneg 46 4.4m
+[tau0.05_dup0.5_masked] ep  13 loss 3.382 |g| 11.052 p_pos 0.158 effneg 44 4.7m
+[tau0.05_dup0.5_masked] ep  14 loss 3.303 |g| 10.827 p_pos 0.172 effneg 42 5.1m
+[tau0.05_dup0.5_masked] ep  15 loss 3.240 |g| 10.216 p_pos 0.179 effneg 41 knn 0.456 5.4m
+[tau0.05_dup0.5_masked] ep  16 loss 3.214 |g| 10.636 p_pos 0.189 effneg 40 5.9m
+[tau0.05_dup0.5_masked] ep  17 loss 3.136 |g| 10.329 p_pos 0.196 effneg 39 6.2m
+[tau0.05_dup0.5_masked] ep  18 loss 3.068 |g| 10.975 p_pos 0.211 effneg 38 6.6m
+[tau0.05_dup0.5_masked] ep  19 loss 3.048 |g| 10.269 p_pos 0.216 effneg 36 7.0m
+[tau0.05_dup0.5_masked] ep  20 loss 3.009 |g| 10.288 p_pos 0.221 effneg 36 knn 0.462 7.3m
+[tau0.05_dup0.5_masked] ep  21 loss 2.993 |g| 9.834 p_pos 0.225 effneg 36 7.8m
+[tau0.05_dup0.5_masked] ep  22 loss 2.966 |g| 9.776 p_pos 0.227 effneg 36 8.1m
+[tau0.05_dup0.5_masked] ep  23 loss 2.938 |g| 9.761 p_pos 0.231 effneg 35 8.5m
+[tau0.05_dup0.5_masked] ep  24 loss 2.972 |g| 9.284 p_pos 0.228 effneg 35 8.8m
+[tau0.05_dup0.5_masked] ep  25 loss 2.951 |g| 9.836 p_pos 0.233 effneg 35 knn 0.463 9.2m
+{"run_name": "tau0.05_dup0.5_masked", "tau": 0.05, "batch_size": 256, "dup_frac": 0.5, "mask_false_negatives": true, "seed": 0, "epochs": 25, "steps": 975, "knn": 0.4633, "linear": 0.4884999990463257, "minutes": 9.34440863529841, "final_loss": 2.951004065000094, "grad_norm_last": 9.836126175213552, "eff_negatives_last": 35.04730938642453, "fn_mass_last": 0.28624504995651734, "alignment": 0.48761335015296936, "uniformity": -2.2277443408966064, "effective_rank": 39.60466766357422, "feature_dim": 64}

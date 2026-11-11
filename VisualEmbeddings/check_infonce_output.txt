@@ -1,0 +1,2 @@
+InfoNCE: OK
+NT-Xent vs brute force: OK 3.057628

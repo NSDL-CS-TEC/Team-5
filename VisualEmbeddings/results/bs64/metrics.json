@@ -1,0 +1,21 @@
+{
+ "run_name": "bs64",
+ "tau": 0.2,
+ "batch_size": 64,
+ "dup_frac": 0.0,
+ "mask_false_negatives": false,
+ "seed": 0,
+ "epochs": 25,
+ "steps": 3900,
+ "knn": 0.489,
+ "linear": 0.5223000049591064,
+ "minutes": 7.989677866299947,
+ "final_loss": 2.3428485133709054,
+ "grad_norm_last": 5.0857344211064515,
+ "eff_negatives_last": 58.93273666577461,
+ "fn_mass_last": 0.0,
+ "alignment": 0.6416555643081665,
+ "uniformity": -3.237255811691284,
+ "effective_rank": 37.113651275634766,
+ "feature_dim": 64
+}

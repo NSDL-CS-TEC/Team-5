@@ -1,0 +1,26 @@
+[tau0.1] ep   1 loss 5.797 |g| 9.178 p_pos 0.010 effneg 186 0.3m
+[tau0.1] ep   2 loss 5.152 |g| 5.871 p_pos 0.013 effneg 194 0.6m
+[tau0.1] ep   3 loss 4.789 |g| 7.046 p_pos 0.022 effneg 133 0.9m
+[tau0.1] ep   4 loss 4.485 |g| 7.765 p_pos 0.036 effneg 103 1.2m
+[tau0.1] ep   5 loss 4.245 |g| 7.564 p_pos 0.051 effneg 84 knn 0.419 1.5m
+[tau0.1] ep   6 loss 4.004 |g| 7.891 p_pos 0.068 effneg 72 1.9m
+[tau0.1] ep   7 loss 3.866 |g| 8.465 p_pos 0.079 effneg 67 2.2m
+[tau0.1] ep   8 loss 3.730 |g| 8.532 p_pos 0.095 effneg 61 2.5m
+[tau0.1] ep   9 loss 3.668 |g| 8.820 p_pos 0.101 effneg 62 2.8m
+[tau0.1] ep  10 loss 3.492 |g| 8.432 p_pos 0.117 effneg 60 knn 0.445 3.1m
+[tau0.1] ep  11 loss 3.397 |g| 8.757 p_pos 0.126 effneg 59 3.5m
+[tau0.1] ep  12 loss 3.307 |g| 8.122 p_pos 0.135 effneg 59 3.8m
+[tau0.1] ep  13 loss 3.298 |g| 8.141 p_pos 0.140 effneg 60 4.1m
+[tau0.1] ep  14 loss 3.244 |g| 8.962 p_pos 0.146 effneg 61 4.3m
+[tau0.1] ep  15 loss 3.123 |g| 7.934 p_pos 0.153 effneg 60 knn 0.462 4.7m
+[tau0.1] ep  16 loss 3.144 |g| 7.898 p_pos 0.154 effneg 61 5.0m
+[tau0.1] ep  17 loss 3.088 |g| 7.956 p_pos 0.160 effneg 62 5.3m
+[tau0.1] ep  18 loss 2.993 |g| 7.703 p_pos 0.167 effneg 61 5.7m
+[tau0.1] ep  19 loss 3.041 |g| 7.542 p_pos 0.166 effneg 62 6.0m
+[tau0.1] ep  20 loss 2.955 |g| 7.939 p_pos 0.173 effneg 63 knn 0.466 6.3m
+[tau0.1] ep  21 loss 2.997 |g| 7.518 p_pos 0.173 effneg 63 6.6m
+[tau0.1] ep  22 loss 2.883 |g| 6.759 p_pos 0.181 effneg 63 7.0m
+[tau0.1] ep  23 loss 2.985 |g| 7.136 p_pos 0.173 effneg 63 7.3m
+[tau0.1] ep  24 loss 2.917 |g| 7.099 p_pos 0.179 effneg 64 7.6m
+[tau0.1] ep  25 loss 2.932 |g| 6.992 p_pos 0.178 effneg 63 knn 0.466 7.9m
+{"run_name": "tau0.1", "tau": 0.1, "batch_size": 256, "dup_frac": 0.0, "mask_false_negatives": false, "seed": 0, "epochs": 25, "steps": 975, "knn": 0.4662, "linear": 0.49639999866485596, "minutes": 8.082585640748341, "final_loss": 2.931690112138406, "grad_norm_last": 6.991857368282457, "eff_negatives_last": 63.18217204167293, "fn_mass_last": 0.0, "alignment": 0.7887316942214966, "uniformity": -3.3919517993927, "effective_rank": 38.38465881347656, "feature_dim": 64}

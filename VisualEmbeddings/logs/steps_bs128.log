@@ -1,0 +1,13 @@
+[steps_bs128] ep   1 loss 4.788 |g| 6.281 p_pos 0.015 effneg 134 0.3m
+[steps_bs128] ep   2 loss 4.156 |g| 5.863 p_pos 0.032 effneg 93 0.7m
+[steps_bs128] ep   3 loss 3.902 |g| 5.458 p_pos 0.039 effneg 94 1.0m
+[steps_bs128] ep   4 loss 3.747 |g| 5.529 p_pos 0.043 effneg 98 1.3m
+[steps_bs128] ep   5 loss 3.653 |g| 5.466 p_pos 0.047 effneg 100 knn 0.426 1.6m
+[steps_bs128] ep   6 loss 3.571 |g| 6.106 p_pos 0.050 effneg 102 2.0m
+[steps_bs128] ep   7 loss 3.500 |g| 5.400 p_pos 0.053 effneg 103 2.4m
+[steps_bs128] ep   8 loss 3.455 |g| 5.563 p_pos 0.055 effneg 105 2.7m
+[steps_bs128] ep   9 loss 3.421 |g| 5.599 p_pos 0.056 effneg 107 3.0m
+[steps_bs128] ep  10 loss 3.373 |g| 5.065 p_pos 0.058 effneg 107 knn 0.441 3.3m
+[steps_bs128] ep  11 loss 3.374 |g| 5.036 p_pos 0.058 effneg 108 3.7m
+[steps_bs128] ep  12 loss 3.345 |g| 5.020 p_pos 0.059 effneg 108 knn 0.440 4.0m
+{"run_name": "steps_bs128", "tau": 0.2, "batch_size": 128, "dup_frac": 0.0, "mask_false_negatives": false, "seed": 0, "epochs": 12, "steps": 936, "knn": 0.4398, "linear": 0.4652999937534332, "minutes": 4.210399862130483, "final_loss": 3.3452143638561935, "grad_norm_last": 5.019612623445553, "eff_negatives_last": 108.00340016682942, "fn_mass_last": 0.0, "alignment": 0.7237256765365601, "uniformity": -3.147836446762085, "effective_rank": 35.562252044677734, "feature_dim": 64}

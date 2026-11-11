@@ -1,0 +1,38 @@
+# SimCLR-style contrastive SSL on CIFAR-10 (CPU budget). Override any key with --set key=value.
+run_name: base
+data_dir: data                # cifar10_train.npz / cifar10_test.npz (uint8, N x 32 x 32 x 3)
+out_dir: results
+seed: 0
+threads: 2
+train: true                   # false = evaluate the randomly initialized encoder only
+
+# data
+n_pretrain: 10000             # unlabeled images used for SSL (balanced subset of the train split)
+n_eval_train: 10000           # labeled images for the kNN bank and the linear probe (fixed subset)
+
+# model
+width: 16                     # ResNet stage widths: 16, 32, 64 -> 64-d representation
+blocks: [1, 1, 1]             # BasicBlocks per stage
+proj_dim: 64                  # projection head: 64 -> 64 -> BN -> ReLU -> 64
+
+# contrastive objective
+tau: 0.2
+batch_size: 256               # B images -> 2B views, 2B - 2 negatives per anchor
+dup_frac: 0.0                 # false-negative stress test: fraction of batch slots that are near-duplicates
+mask_false_negatives: false   # oracle: remove planted duplicates from the denominator
+
+# strong augmentations (SimCLR CIFAR recipe, no blur)
+crop_scale: [0.08, 1.0]
+jitter: [0.4, 0.4, 0.4, 0.1]  # brightness, contrast, saturation, hue
+jitter_p: 0.8
+gray_p: 0.2
+
+# optimization
+epochs: 25
+lr: 0.001                     # Adam, linear warm-up then cosine decay
+weight_decay: 1.0e-6
+warmup_steps: 100
+
+# evaluation
+knn_k: 20
+knn_every: 5

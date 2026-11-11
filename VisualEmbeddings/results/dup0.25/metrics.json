@@ -1,0 +1,21 @@
+{
+ "run_name": "dup0.25",
+ "tau": 0.2,
+ "batch_size": 256,
+ "dup_frac": 0.25,
+ "mask_false_negatives": false,
+ "seed": 0,
+ "epochs": 25,
+ "steps": 975,
+ "knn": 0.4593,
+ "linear": 0.491100013256073,
+ "minutes": 8.029349104563396,
+ "final_loss": 3.911159429794703,
+ "grad_norm_last": 3.6791259001985352,
+ "eff_negatives_last": 218.00819553473056,
+ "fn_mass_last": 0.030130482493684843,
+ "alignment": 0.7072821259498596,
+ "uniformity": -3.2308976650238037,
+ "effective_rank": 36.998348236083984,
+ "feature_dim": 64
+}

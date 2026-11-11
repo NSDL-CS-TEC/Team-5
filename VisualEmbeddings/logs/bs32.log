@@ -1,0 +1,26 @@
+[bs32] ep   1 loss 3.157 |g| 9.256 p_pos 0.084 effneg 28 0.3m
+[bs32] ep   2 loss 2.638 |g| 7.655 p_pos 0.135 effneg 23 0.6m
+[bs32] ep   3 loss 2.428 |g| 7.503 p_pos 0.157 effneg 24 1.0m
+[bs32] ep   4 loss 2.294 |g| 7.294 p_pos 0.171 effneg 25 1.3m
+[bs32] ep   5 loss 2.237 |g| 7.020 p_pos 0.179 effneg 26 knn 0.442 1.6m
+[bs32] ep   6 loss 2.142 |g| 6.735 p_pos 0.189 effneg 26 2.0m
+[bs32] ep   7 loss 2.069 |g| 6.745 p_pos 0.201 effneg 27 2.3m
+[bs32] ep   8 loss 2.043 |g| 6.724 p_pos 0.204 effneg 27 2.6m
+[bs32] ep   9 loss 1.984 |g| 6.720 p_pos 0.212 effneg 27 2.9m
+[bs32] ep  10 loss 1.943 |g| 6.144 p_pos 0.218 effneg 27 knn 0.475 3.2m
+[bs32] ep  11 loss 1.917 |g| 6.349 p_pos 0.222 effneg 28 3.7m
+[bs32] ep  12 loss 1.879 |g| 5.890 p_pos 0.227 effneg 28 4.0m
+[bs32] ep  13 loss 1.879 |g| 6.125 p_pos 0.229 effneg 28 4.3m
+[bs32] ep  14 loss 1.857 |g| 6.149 p_pos 0.231 effneg 29 4.6m
+[bs32] ep  15 loss 1.816 |g| 5.869 p_pos 0.239 effneg 29 knn 0.487 4.9m
+[bs32] ep  16 loss 1.800 |g| 5.970 p_pos 0.241 effneg 29 5.3m
+[bs32] ep  17 loss 1.779 |g| 6.101 p_pos 0.245 effneg 29 5.7m
+[bs32] ep  18 loss 1.752 |g| 5.913 p_pos 0.249 effneg 29 6.0m
+[bs32] ep  19 loss 1.768 |g| 5.848 p_pos 0.248 effneg 30 6.3m
+[bs32] ep  20 loss 1.726 |g| 5.708 p_pos 0.253 effneg 30 knn 0.497 6.6m
+[bs32] ep  21 loss 1.734 |g| 5.848 p_pos 0.253 effneg 30 7.0m
+[bs32] ep  22 loss 1.715 |g| 5.675 p_pos 0.256 effneg 30 7.3m
+[bs32] ep  23 loss 1.697 |g| 5.601 p_pos 0.259 effneg 30 7.6m
+[bs32] ep  24 loss 1.706 |g| 5.829 p_pos 0.258 effneg 30 7.9m
+[bs32] ep  25 loss 1.719 |g| 5.749 p_pos 0.255 effneg 30 knn 0.501 8.2m
+{"run_name": "bs32", "tau": 0.2, "batch_size": 32, "dup_frac": 0.0, "mask_false_negatives": false, "seed": 0, "epochs": 25, "steps": 7800, "knn": 0.5008, "linear": 0.529699981212616, "minutes": 8.465341436862946, "final_loss": 1.71875189550412, "grad_norm_last": 5.748997653721868, "eff_negatives_last": 30.0217105730986, "fn_mass_last": 0.0, "alignment": 0.6164726614952087, "uniformity": -3.1927037239074707, "effective_rank": 38.13433074951172, "feature_dim": 64}
