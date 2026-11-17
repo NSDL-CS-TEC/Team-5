@@ -1,0 +1,13 @@
+# Versiones de la corrida reportada (Python 3.13.16, Windows 11, CPU)
+torch==2.14.1
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+PyYAML>=6.0
+# Pruebas
+pytest
+# Solo para leer los .dat BCI2000 originales (train.py); evaluate.py no los necesita
+mne==1.13.2
+BCI2kReader==0.32.dev0

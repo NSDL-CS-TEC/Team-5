@@ -1,0 +1,101 @@
+# =====================================================================
+# Configuración del experimento: regularización de Modality Utilization (MU)
+# en una red de fusión tardía EEG–EMG y su robustez ante ruido.
+# Los valores reproducen exactamente la corrida reportada.
+# =====================================================================
+
+data:
+  # Carpeta con una subcarpeta por sujeto (001, 002, ...) y los .dat BCI2000:
+  #   <base_path>/<sujeto>/sub-XX_task-WristPointingTask_run-YY_eeg.dat
+  # Dataset: Perez Blanco & Anteliz Ortiz (2025), EEG-EMG-WristMotion Dataset,
+  #          figshare, https://doi.org/10.6084/m9.figshare.29666735.v3 (CC BY 4.0)
+  base_path: 'data/EEG-EMG-WristMotion'
+  subjects_range: [1, 45]          # sujetos 001..045
+  exclude_subjects: [17, 19]       # excluidos -> 43 sujetos
+  runs: [3, 4, 5, 6, 7, 8, 9, 10]  # run-03 .. run-10
+  fs: 512                          # Hz
+  samples_per_trial: 5120          # 10 s por trial
+  expected_trials_per_run: 40
+  label_time_s: 6                  # la etiqueta se lee en t = 6 s del trial
+  eeg_channels: [C3, C1, C2, C4, CP3, CP1, CP2, CP4]
+  emg_channels: [M1L, M1R, M2L, M2R, M3L, M3R, M4L, M4R]
+
+cv:
+  mode: kfold            # 'kfold' = 5-fold estratificado agrupado por trial; 'mccv' = Monte Carlo
+  n_folds: 5
+  seed: 0                # fija el reparto en folds y la inicialización
+  val_splits: 5          # 1/val_splits de los folds de entrenamiento pasa a validación
+  mccv_test_frac: 0.15
+  mccv_val_frac: 0.15
+
+model:                   # EEGNet (Lawhern et al., 2018), una rama por modalidad
+  eegnet_f1: 16
+  eegnet_d: 2
+  eegnet_f2: 32          # tamaño del embedding por modalidad
+  eegnet_kern: 256       # Fs/2
+  eegnet_sep_kern: 16
+  eegnet_pool1: 4
+  eegnet_pool2: 8
+  eegnet_dropout: 0.25
+  hidden_units: 512      # capa oculta de la fusión (decision layers)
+  emb_pool: [1, 1]
+
+training:
+  pretrain_epochs: 250   # tope de épocas de los clasificadores unimodales
+  fusion_epochs: 100     # tope de épocas de la fusión
+  patience: 50           # early stopping sobre validación
+  freeze_backbones: true # backbones pre-entrenados congelados durante la fusión
+  batch_size: 32
+  lr: 0.001              # Adam
+
+mu:                      # Singh et al. (2024), Algorithm 2
+  lambda_list: [0.0, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0]   # 0.0 = fusión estándar (baseline)
+  mu_targ: 0.5
+  focus: eeg
+  beta: 0.5              # buildup rate (Eq. 7)
+  delta: 0               # buildup delay (Eq. 7)
+  warmup_unit: epoch
+
+runtime:
+  use_embedding_cache: true
+  verbose_training: true
+  run_diagnostics: false
+  collapse_threshold: 0.70   # test acc < umbral => fold marcado como colapsado
+  resume: true               # reutiliza lo ya entrenado si la configuración no cambió
+  use_data_cache: true       # guarda/lee los datos preprocesados (.npz)
+
+output:
+  out_dir: resultados_MU_CV5
+  emb_dir: embeddings_MU_CV5
+  results_csv: resultados_MU_CV5_folds.csv
+  summary_csv: resultados_MU_CV5_resumen.csv
+  history_csv: historial_MU_CV5.csv
+  checkpoint_name: 'modelos_MU_CV5_sub-{subject}.pt'
+  data_cache_name: 'datos_MU_sub-{subject}.npz'
+
+robustness:              # ruido gaussiano blanco en inferencia (protocolo de Singh et al., 2024)
+  noise_vars: [0.0, 0.06, 0.09, 0.12, 0.25, 0.5, 1.0, 2.0, 4.0]
+  noise_targets: [eeg, emg, both]
+  noise_reps: 5
+  noise_seed: 2024
+  n_boot: 10000
+  alpha: 0.05
+  metric: acc            # 'acc', 'auc' o 'kappa'
+
+bands:                   # ruido de igual potencia restringido a una banda
+  noise_bands:           # nombre: null = blanco | propia = banda del preprocesamiento | [f_lo, f_hi] Hz
+    blanco: null
+    filtrado: propia
+    '3–8': [3, 8]
+    '8–13': [8, 13]
+    '13–30': [13, 30]
+    '30–60': [30, 60]
+    '60–120': [60, 120]
+    '120–256': [120, 256]
+  own_band:              # = filtros de preparar_datos_sujeto
+    eeg: [3, 30]
+    emg: [20, 256]
+  noise_vars: [0.12, 1.0]
+  noise_targets: [eeg, emg]
+  noise_reps: 3
+  figure_models: ['EEG unimodal', 'EMG unimodal', 'Fusión λ=0', 'Fusión λ=1', 'Fusión λ=100']
