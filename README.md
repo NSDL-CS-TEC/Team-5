@@ -16,3 +16,4 @@ Based on the topics we studied in class, we compile our coursework in this repos
 * Data augmentation and transfer learning (*soon*)
 * Autoencoders
 * Visual embeddings
+* Transformer and Diffusion
