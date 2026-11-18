@@ -1,7 +1,6 @@
-# Minimal Transformer Encoder (NumPy only): attention checks and scaling
+# Minimal Transformer Encoder (using NumPy)
 
-A transformer encoder built **from scratch with NumPy**. It uses no PyTorch, TensorFlow or JAX, no `nn.MultiheadAttention`,
-and no pre-built transformer code. It is forward-pass only (inference), so there is no autograd and no training loop.
+The first phase of the complete homework asked us to create a transformer encoder built from scratch with NumPy and no pre-built transformer code. It is forward-pass only (inference), so there is no autograd and no training loop.
 Tests check the attention maths, and a benchmark compares dense attention against a local-window sparse pattern.
 
 ## What is in this repo
@@ -34,7 +33,7 @@ python benchmarks/bench_scaling.py --quick
 * **Sparse = dense with a band mask:** `LocalWindowSelfAttention` gives the same outputs and weights as dense attention with a band mask, for several window sizes, causal and non-causal, and for lengths that are not a multiple of the window.
 * **Pre-LN block:** if both sub-layers output zero, the block returns its input unchanged, which confirms LayerNorm is applied *before* each sub-layer and not on the residual path. LayerNorm and GELU have their own sanity tests.
 
-## Benchmark
+## Benchmark obtained
 
 Config: B=1, d_model=128, heads=4, d_ff=512, window w=64, float32, 1 pre-LN block, forward only, NumPy 2.5.4
 
@@ -72,15 +71,3 @@ Config: B=1, d_model=128, heads=4, d_ff=512, window w=64, float32, 1 pre-LN bloc
 `dense_causal` and `local_masked` are dense attention plus a mask. `local_sparse` is the real banded implementation.
 
 ![scaling](results/scaling.png)
-
-## Note: why O(T²), and what sparsity changes
-
-**Dense attention is quadratic.** Every one of the T queries is compared with all T keys, so the score matrix has T×T entries per head. Doubling T makes it 4× bigger. The memory measurements show this clearly: from T=4096 to 8192, dense memory grew 3.9× (272 → 1056 MB), and 1056 MB is almost exactly one float32 score matrix (4 heads × 8192² × 4 bytes = 1024 MB; the softmax is done in place, so only one copy exists). Time grew 3.5× over the same step (493 → 1746 ms). The fitted time exponent over T >= 1024 is about 1.7, below 2, because the projections and feed-forward layers cost only O(T) and still take a visible share of the time; their share shrinks as T grows, so the curve keeps bending towards T².
-
-**A mask alone does not make attention cheaper.** `local_masked` and `dense_causal` build the same T×T matrix and just set some entries to -inf, so their time and memory follow the dense curve (slightly slower, because of the extra masking pass). Causal masking is about correctness, not speed.
-
-**Real sparsity changes the exponent.** `local_sparse` only computes the keys near each query (w=64), working in blocks so each query sees about 3w candidate keys instead of T. Time and memory grow linearly: both fitted exponents are about 1.0, so doubling T doubles the cost. At T=8192 it is about 4.6× faster (379 vs 1746 ms) and uses about 11× less memory (94 vs 1056 MB). There is no gain at T <= 512, where fixed overheads dominate; memory starts to win around T=1024 and time around T=2048. The time speed-up is smaller than the memory saving because the projections and feed-forward layers cost the same in both variants, and because the block scheme computes 3w = 192 scores per query, not just the 129 that are kept.
-
-**Trade-off.** A local window cannot connect distant tokens in a single layer. A stack of L layers can still reach about L·w positions, and models like Longformer or BigBird add a few global tokens to cover long range.
-
-**Caveats.** Measured with NumPy on one CPU core, float32, one block, forward pass only, B=1; absolute numbers will differ on your machine, but the exponents should not. Memory is the peak amount of NumPy array memory allocated during one forward pass (via `tracemalloc`), not total process memory.
