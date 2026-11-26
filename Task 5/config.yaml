@@ -1,0 +1,72 @@
+# Assignment 5: Optimizers and learning rate schedulers in a shallow fully connected network
+# (Movement vs. Rest, EEG only). Every value is the one used in the reported run
+# (notebooks/Assignment5_Optimization_LR_Schedulers.ipynb).
+
+data:                                    # same as Assignment 4
+  base_path: data/EEG-EMG-WristMotion    # one sub-folder per subject (001, 002, ...)
+  subject: "005"
+  runs: [3, 4, 5, 6, 7, 8, 9, 10]
+  fs: 512
+  samples_per_trial: 5120                # 10 s per trial
+  expected_trials_per_run: 40
+  label_time_s: 6
+  eeg_channels: [C3, C1, C2, C4, CP3, CP1, CP2, CP4]
+  emg_channels: [M1L, M1R, M2L, M2R, M3L, M3R, M4L, M4R]
+  cache_dir: data/processed              # preprocessed epochs are cached here (not versioned)
+
+preprocessing:                           # same as Assignment 4
+  eeg_band_hz: [3.0, 30.0]
+  emg_highpass_hz: 20.0
+  reject_variance_z: 2.0
+  reject_mubeta_band_hz: [8.0, 30.0]
+  reject_mubeta_z: 2.0
+  rest_window_s: [3.0, 5.0]              # class 0
+  move_window_s: [5.0, 7.0]              # class 1
+  norm_eps: 1.0e-6
+
+split:                                   # same seed as Assignment 4 -> the same trials in each set
+  test_size: 0.15
+  val_size: 0.15
+
+augmentation:                            # best configuration of Assignment 4
+  copies: 4                              # training set x5
+  noise_std: 0.1
+  scale_range: [0.9, 1.1]
+  max_shift: 51                          # samples (0.1 s at 512 Hz)
+  p_channel_drop: 0.2
+
+features:                                # log-covariance per band (4 x 36 = 144 features)
+  bands:
+    theta: [4, 8]
+    mu: [8, 12]
+    beta_low: [13, 20]
+    beta_high: [20, 30]
+  butter_order: 4                        # zero-phase Butterworth band-pass
+  ridge: 1.0e-3                          # keeps C invertible when a channel is zero
+  std_eps: 1.0e-6
+
+model:
+  n_hidden: 32                           # Linear(144, 32) + ReLU -> Linear(32, 1) + sigmoid
+
+training:
+  seed: 0
+  epochs: 100
+  batch_size: 32
+  lr: 0.01                               # same initial learning rate for the three optimizers
+  momentum_beta: 0.9
+  adam_betas: [0.9, 0.999]
+  adam_eps: 1.0e-8
+
+experiments:
+  optimizers: [gd, momentum, adam]
+  schedulers:
+    exponential:
+      decay_rate: 0.05                   # update_lr() of the course notebook (inverse-time decay)
+    step:
+      drop: 0.5                          # own implementation: x0.5 every 20 epochs
+      epochs_drop: 20
+
+output:
+  results_dir: results
+  figures_dir: figures
+  verbose: true                          # print every 10 epochs, as in the notebook

@@ -1,0 +1,4 @@
+optimizer,train_acc,val_acc,gap (train-val),test_acc,train_loss,val_loss,min val_loss,epoch min,val_auc
+Gradient Descent,0.9974,0.8471,0.1504,0.8353,0.0371,0.3885,0.3393,31,0.9264
+Momentum,0.9974,0.8588,0.1386,0.8353,0.0376,0.3858,0.3384,31,0.9286
+Adam,1.0000,0.8824,0.1176,0.8118,0.0001,1.9973,0.3637,1,0.9219
