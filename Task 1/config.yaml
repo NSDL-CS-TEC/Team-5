@@ -1,0 +1,21 @@
+# Assignment 1: Linear regression with a deep learning mindset (closed form vs. gradient descent).
+# Every value is the one used in the reported run (notebooks/Assignment1_Linear_Regression_DL_Mindset.ipynb).
+
+data:
+  simple:                                # part (a): eight hand-written points
+    x: [1, 2, 3, 4, 5, 6, 7, 8]
+    y: [2, 4, 5, 4, 5, 7, 8, 9]
+  synthetic:                             # part (b): sklearn.datasets.make_regression
+    n_samples: 100
+    n_features: 1
+    noise: 10
+    random_state: 42
+
+gradient_descent:                        # batch gradient descent on the mean squared error
+  theta0: [2.0, 3.0]                     # [intercept, slope] before training
+  learning_rate: 0.01
+  n_iterations: 1000
+
+output:
+  results_dir: results
+  figures_dir: figures

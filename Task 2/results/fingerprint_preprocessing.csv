@@ -1,0 +1,4 @@
+preprocessing,train_acc,test_acc,final_cost
+divide by 255,100.0,100.0,0.004267706571452963
+center,100.0,100.0,0.0022303425607718874
+standardize,100.0,100.0,0.000184103428760704

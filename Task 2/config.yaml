@@ -1,0 +1,30 @@
+# Assignment 2: Logistic regression with a neural network mindset (cat vs. non-cat, and the optional
+# fingerprint vs. non-fingerprint part). Every value is the one used in the reported run
+# (notebooks/Assignment2_Logistic_Regression_NN_Mindset.ipynb).
+
+data:
+  cat_train: data/datasets/train_catvnoncat.h5
+  cat_test: data/datasets/test_catvnoncat.h5
+  fingerprints_dir: data/datasets/SOCOFing/Real   # SOCOFing "Real" folder (6,000 .BMP files)
+
+cat:                                     # part 1-6 of the notebook
+  num_iterations: 2000
+  learning_rate: 0.005
+  example_index: 25                      # training picture shown at the start
+  misclassified_index: 5                 # test picture that the model gets wrong
+
+fingerprint:                             # part 7 (optional): fingerprint vs. no fingerprint
+  seed: 1                                # np.random.RandomState used for sampling and splitting
+  train_fraction: 0.8                    # per class -> 414 train / 104 test
+  num_iterations: 2000                   # baseline, same as the cat classifier
+  learning_rate: 0.005
+  init_seed: 0                           # seed of the random initializations
+  learning_rates: [0.0001, 0.001, 0.005, 0.01, 0.05]
+  iterations: [10, 50, 100, 500, 1000, 2000, 4000]
+  initializations: [zeros, small normal, uniform, xavier, large normal]
+  preprocessing: [divide by 255, center, standardize]
+
+output:
+  results_dir: results
+  figures_dir: figures
+  print_cost: true                       # print the cost every 100 iterations, as in the notebook

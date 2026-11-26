@@ -5,8 +5,8 @@ By : Maria Camila Castaño, Emmanuel Moncada y Diego Iván Heredia
 
 Based on the topics we studied in class, we compile our coursework in this repository using folders for each assignment.
 
-* Linear regression with a DL mindset (*soon*)
-* Logistic regression with a DL mindset (*soon*)
+* Linear regression with a DL mindset
+* Logistic regression with a DL mindset
 * Shallow networks training
 * Regularization and dropout 
 * Optimization and learning rate schedulers 

@@ -1,0 +1,3 @@
+data set,num_iterations,learning_rate,train_acc,test_acc,final_cost
+cat vs. non-cat,2000,0.005,99.04306220095694,70.0,0.1408720757031016
+fingerprint vs. non-fingerprint,2000,0.005,100.0,100.0,0.004267706571452963
