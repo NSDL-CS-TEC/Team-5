@@ -10,8 +10,8 @@ Based on the topics we studied in class, we compile our coursework in this repos
 * Linear regression with a DL mindset (*soon*)
 * Logistic regression with a DL mindset (*soon*)
 * Shallow networks training
-* Regularization and dropout (*soon*)
-* Optimization and learning rate schedulers (*soon*)
+* Regularization and dropout 
+* Optimization and learning rate schedulers 
 * Hyperparameter tuning with TensorBoard (*soon*)
 * Data augmentation and transfer learning (*soon*)
 * Autoencoders
