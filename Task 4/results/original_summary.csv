@@ -1,0 +1,2 @@
+model,train_acc,val_acc,gap (train-val),test_acc
+Original EEGNet,0.9898,0.9059,0.0839,0.8941

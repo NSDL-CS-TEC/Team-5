@@ -1,0 +1,12 @@
+# Versions with which this folder was tested (Python 3.13)
+torch==2.15.0
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+matplotlib==3.11.2
+mne==1.13.2
+PyYAML==6.0.3
+# Only to read the raw BCI2000 .dat files
+BCI2kReader==0.32.dev0
+# Tests
+pytest

@@ -1,0 +1,51 @@
+# Assignment 4: Regularization and Dropout in EEGNet (Movement vs. Rest, EEG only)
+# Every value below is the one used in the reported run (notebooks/Assignment4_Regularization_and_Dropout.ipynb).
+
+data:
+  base_path: data/EEG-EMG-WristMotion   # one sub-folder per subject (001, 002, ...)
+  subject: "005"
+  runs: [3, 4, 5, 6, 7, 8, 9, 10]        # BCI2000 runs read per subject
+  fs: 512
+  samples_per_trial: 5120                # 10 s per trial
+  expected_trials_per_run: 40
+  label_time_s: 6                        # CurrentTarget is read 6 s after trial onset
+  eeg_channels: [C3, C1, C2, C4, CP3, CP1, CP2, CP4]
+  emg_channels: [M1L, M1R, M2L, M2R, M3L, M3R, M4L, M4R]
+  cache_dir: data/processed              # preprocessed epochs are cached here (not versioned)
+
+preprocessing:
+  eeg_band_hz: [3.0, 30.0]               # IIR band-pass
+  emg_highpass_hz: 20.0                  # IIR high-pass (EMG is filtered but not used)
+  reject_variance_z: 2.0                 # rejection 1: channel variance |z| > 2
+  reject_mubeta_band_hz: [8.0, 30.0]
+  reject_mubeta_z: 2.0                   # rejection 2: mu-beta power |z| > 2
+  rest_window_s: [3.0, 5.0]              # class 0
+  move_window_s: [5.0, 7.0]              # class 1
+  norm_eps: 1.0e-6
+
+split:
+  test_size: 0.15                        # 70 / 15 / 15, stratified
+  val_size: 0.15
+
+training:
+  seed: 0
+  epochs: 100
+  batch_size: 32                         # Adam, default learning rate (1e-3), BCE loss
+  original_dropout: 0.25                 # EEGNet implementation by Ravindran (aliasvishnu/EEGNet)
+
+experiments:
+  l2_lambdas: [0, 0.01, 0.1, 0.7, 1, 5, 10, 50, 100]
+  l1_lambdas: [0, 0.01, 0.05, 0.1, 0.5, 1, 5, 10]
+  sparsity_threshold: 1.0e-3             # |w| below this value counts as zero
+  keep_probs: [1.0, 0.9, 0.75, 0.5, 0.25]
+  augmentation:
+    copies: [0, 1, 2, 4]                 # new copies per training trial (0 = baseline)
+    noise_std: 0.1
+    scale_range: [0.9, 1.1]
+    max_shift: 51                        # samples (0.1 s at 512 Hz)
+    p_channel_drop: 0.2
+
+output:
+  results_dir: results
+  figures_dir: figures
+  verbose: true                          # print every 10 epochs, as in the notebook
