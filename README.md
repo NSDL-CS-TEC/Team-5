@@ -15,6 +15,7 @@ Based on the topics we studied in class, we compile our coursework in this repos
 * Autoencoders
 * Visual embeddings
 * Transformer and Diffusion
+* Small GAN
 
 
 ## Final project
